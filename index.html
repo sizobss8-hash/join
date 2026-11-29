@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Joining...</title></head>
+<body style="font-family:sans-serif;text-align:center;padding-top:60px">
+<h2 id="msg">Joining server...</h2>
+<a id="btn" href="#">Click here if nothing happens</a>
+<script>
+const p = new URLSearchParams(location.search);
+const place = p.get("placeId"), job = p.get("gameInstanceId");
+if (!/^\d+$/.test(place || "") || !/^[0-9a-fA-F-]{36}$/.test(job || "")) {
+  document.getElementById("msg").textContent = "Invalid link";
+} else {
+  const url = `roblox://experiences/start?placeId=${place}&gameInstanceId=${job}`;
+  document.getElementById("btn").href = url;
+  location.href = url;
+}
+</script>
+</body>
+</html>
